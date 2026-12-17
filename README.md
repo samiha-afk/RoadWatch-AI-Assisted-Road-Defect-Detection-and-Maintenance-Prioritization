@@ -1,156 +1,97 @@
-# RoadWatch: AI-Assisted Road Defect Detection and Maintenance Prioritization
-
-**RoadWatch** is an AI-assisted road inspection and maintenance management prototype designed to help identify, document, assess, and prioritize visible road defects, particularly potholes.
-
-The platform combines computer vision-based defect detection with location-based reporting, maintenance prioritization, authority review, and repair tracking. Its goal is to transform individual road damage reports into structured information that can support more organized and informed road maintenance decisions.
-
-
-## 1. Problem Statement
-
-Damaged roads and potholes create difficulties for commuters, damage vehicles, disrupt transportation, and may increase road safety risks.
-
-However, identifying road damage is only one part of the problem. Road maintenance also involves documenting defects, assessing their urgency, prioritizing repairs, recording maintenance activities, and monitoring road conditions after repairs.
-
-When these activities are handled through disconnected reporting and inspection processes, maintaining a consistent record of road conditions and repair history can become challenging.
-
-RoadWatch explores how AI-assisted visual inspection and a centralized digital workflow could support these activities.
-
-## 2. Project Objectives
-
-- Identify visible road defects using computer vision.
-- Support digital reporting with location information and visual evidence.
-- Assess reported defects using a structured maintenance triage approach.
-- Help organize maintenance reports according to their urgency.
-- Provide an authority-side workflow for field measurements and repair records.
-- Maintain inspection and repair histories.
-- Introduce a provisional post-repair follow-up mechanism.
-
-## 3. Key Features
-
-### AI-Assisted Road Defect Detection
-- Upload road images and videos for inspection.
-- Detect visible potholes and supported road defects using an object detection model.
-- Generate annotated detection results for visual inspection.
-- Display detection confidence information.
-
-### Location-Based Reporting
-- Associate reports with geographical location information.
-- Store inspection details and field observations.
-- Maintain a structured record of reported road defects.
-
-### Maintenance Prioritization
-- Generate a maintenance triage index using recorded inspection factors.
-- Consider available information such as defect evidence, road type, traffic exposure, water exposure, and field measurements.
-- Classify reported defects into maintenance priority categories.
-
-### Authority Review and Repair Management
-- Support authority-side inspection review.
-- Record field measurements and repair information.
-- Update repair status and last-repaired information.
-- Maintain inspection and maintenance records.
-
-### Post-Repair Follow-up Forecast
-- Provide a provisional follow-up or re-repair review window after repair completion.
-- Consider recorded repair methods and available road-condition factors.
-- Display a confidence indication and limitations.
-
-**Note:** The current follow-up forecast is rule-based. It is not a machine-learning prediction trained on historical road deterioration or repair outcome data. Its output is intended as a preliminary monitoring aid, not a guaranteed pavement lifespan or failure prediction.
-
-## 4. System Workflow
-
-The RoadWatch workflow follows these stages:
-
-1. **Report Submission:** A user submits a road image or video along with available location information and field observations.
-2. **Defect Detection:** The computer vision model processes the submitted visual evidence and identifies supported road defects.
-3. **Inspection Assessment:** The system generates annotated results and calculates a maintenance triage index using available inspection information.
-4. **Authority Review:** An authority-side reviewer can examine the report, add field measurements, and record repair-related information.
-5. **Repair Tracking:** The inspection record is updated as maintenance activities are completed.
-6. **Post-Repair Follow-up:** The system provides a provisional review window to support subsequent monitoring.
-
-## 5. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Core application logic |
-| Flask | Web application framework |
-| YOLO | Object detection |
-| OpenCV | Image and video processing |
-| SQLite | Database and record management |
-| HTML, CSS, JavaScript | User interface |
-| Pandas / NumPy | Data processing and calculations |
-
-
-## 6. AI Model and Detection
-
-RoadWatch uses a YOLO-based object detection model to identify visible road defects from submitted images and videos.
-
-The model is intended to support visual inspection by locating potential defects and producing annotated evidence.
-
-Detection confidence represents the model's confidence in its detection output. It should not be interpreted as a measure of actual road damage severity or engineering certainty.
-
-If the configured model is unavailable, the application may use an alternative OpenCV-based screening mechanism where supported. Such results should not be treated as equivalent to trained-model detections.
-
-## 7. Maintenance Triage Approach
-
-RoadWatch uses a transparent, rule-based maintenance triage index to organize reported defects.
-
-The assessment considers available inspection information, including:
-
-- Detected defect evidence
-- Visual defect coverage
-- Road type
-- Traffic exposure
-- Water exposure
-- Field-measured defect depth, when available
-
-The resulting score supports maintenance prioritization within the prototype.
-
-**Important:** The triage index is not an accident probability, certified engineering assessment, or substitute for professional road inspection.
-
-## 8. Limitations
-
-RoadWatch is an academic prototype and has not been validated as a production-grade road engineering or government maintenance system.
-
-Current limitations include:
-
-- Detection performance depends on image quality, lighting, camera angle, and model capability.
-- Visual images alone cannot reliably establish true pothole depth or subsurface pavement conditions.
-- Detection confidence does not guarantee that a detected defect has been correctly classified.
-- The maintenance triage index is a prototype assessment mechanism and requires further field validation.
-- The post-repair follow-up forecast uses predefined rules rather than historical repair outcome data.
-- The system does not guarantee repair completion times, accident predictions, or pavement service life.
-
-Professional field measurements and engineering inspections remain necessary for actual maintenance decisions.
-
-## 9. Future Improvements
-
-Potential future development includes:
-
-- Training and validating detection models using a larger, locally representative road defect dataset.
-- Improving defect classification and measurement accuracy.
-- Integrating verified historical road maintenance and repair records.
-- Developing data-driven post-repair deterioration forecasting.
-- Improving geographical visualization and road-condition monitoring.
-- Conducting field testing with relevant road maintenance stakeholders.
-
-## 10. Project Significance
-
-RoadWatch explores how artificial intelligence and digital reporting can support a more structured approach to road inspection and maintenance management.
-
-By connecting visual defect detection, location-based reporting, maintenance prioritization, authority review, and repair follow-up, the project aims to help turn isolated road damage reports into organized maintenance information.
-
-## 11. Project Information
-
-**Project Name:** RoadWatch
-
-**Category:** Artificial Intelligence / Computer Vision / Civic Technology
-
-**Project Type:** Academic Prototype
-
-**Primary Focus:** AI-assisted road defect detection and maintenance prioritization
-
-**Developed for:** National Project Showcase Competition 2027
-
+---
+title: RoadWatch
+emoji: 🚧
+colorFrom: green
+colorTo: blue
+sdk: docker
+pinned: false
+app_port: 7860
 ---
 
-*RoadWatch is a prototype developed for educational and demonstration purposes. Its outputs should be reviewed and validated before being used in real-world engineering or maintenance decisions.*
+# ROADWATCH
+### Road Defect Intelligence & Maintenance Reporting System
+
+A full-stack research prototype for road-condition evidence intake, pothole detection, GPS tagging, risk triage, maintenance workflow tracking and authority-ready reporting.
+
+## 1. Run on Windows (recommended)
+1. Extract the complete ZIP to a normal folder (do not run it from the ZIP preview).
+2. Install Python 3.10, 3.11 or 3.12 if it is not already installed. Python 3.12 is recommended. During installation, enable **Add Python to PATH**.
+3. Double-click `START_ROADWATCH.bat`.
+4. On the first launch, the script creates `.venv` and installs the dependencies automatically. This is a large installation and requires an internet connection; allow several minutes.
+5. RoadWatch opens at http://127.0.0.1:7860. Keep the terminal window open while using the application.
+6. On future launches, double-click `START_ROADWATCH.bat` again. You do not need to repeat the setup unless you delete `.venv` or change dependencies.
+
+You can also run `install_windows.bat` manually for setup, then use `START_ROADWATCH.bat`. The older `run_windows.bat` is retained as a compatibility shortcut.
+
+The first AI analysis downloads the YOLO model weights from Hugging Face. Keep an internet connection for that first analysis. Later analyses use the locally cached model. CPU inference works; a compatible NVIDIA GPU can accelerate processing.
+
+## 2. Features
+- Responsive infrastructure dashboard and inspection register.
+- Image and video upload (JPG/JPEG/PNG/WEBP/MP4/MOV/AVI/MKV/WEBM).
+- YOLO-based pothole detection with confidence scores and annotated evidence images.
+- Video frame sampling (up to 16 frames) and peak per-frame defect count.
+- Browser GPS capture with manual latitude/longitude fallback.
+- Road type, traffic exposure, water exposure, reporter, ward and last-repaired fields.
+- Optional field-measured pothole depth and affected dimensions.
+- Transparent 0–100 maintenance triage index, severity and urgency rank.
+- Provisional repair-planning band and re-inspection reminder.
+- Geospatial map of submitted GPS-tagged reports.
+- Government-style PDF report and CSV export per inspection.
+- Optional SMTP email transmission of PDF + CSV to an authority inbox after the official recipient and mail credentials are configured.
+- Authority workflow: submitted, under review, assigned, scheduled, in progress, completed and closed.
+- Assignment, official notes, repair start/completion date and verification record.
+- SQLite persistence and JSON endpoint at `/api/inspections`.
+
+## 3. AI model
+The default detector is `tahaUgan/pothole-yolo11n` from Hugging Face, model file `pothole2v.pt` (Pothole + Sewage-Manhole classes), distributed with CC BY 4.0 according to its model card. Model is downloaded automatically on first inference. The project keeps the original model attribution; review the model card and license before redistribution or public deployment:
+https://huggingface.co/tahaUgan/pothole-yolo11n
+
+To use another compatible Ultralytics checkpoint, place it in `weights/` and set environment variables before starting:
+- `ROADWATCH_MODEL_REPO` — Hugging Face model repository.
+- `ROADWATCH_MODEL_FILE` — checkpoint filename.
+
+If the detector cannot be downloaded or loaded, the app falls back to an OpenCV dark-region screening heuristic. The report clearly marks this as fallback screening; it is not a trained pothole classifier.
+
+## 4. Engineering validity — important
+This is a working academic prototype, not an authority-certified road inspection system.
+
+**What the AI can do:** identify likely pothole objects in an image/frame, return bounding boxes and confidence scores, sample video frames, save annotated evidence and rank a report for human review.
+
+**What a normal RGB image/video cannot establish reliably:** true pothole depth in centimetres, subsurface pavement damage, accident probability, repair cost, guaranteed crew completion time, or remaining service life. The application therefore accepts depth/dimensions only as explicitly entered field measurements, and labels the risk value as a *triage index*, never as accident probability. Repair windows are planning bands, not promises. Re-inspection dates are workflow reminders, not a prediction of how long a repair will last.
+
+For a valid safety/engineering deployment, collect calibrated depth/scale measurements, traffic volume and speed, crash history, road geometry, weather/drainage, pavement material and government work-order outcomes; then train and independently validate local severity, crash-risk and repair-duration models. A qualified engineer must approve work orders.
+
+## 5. Government submission
+The PDF/CSV is formatted for forwarding to a local government/roads authority. The application includes an optional email transmission workflow. It remains disabled until an authorised recipient and SMTP credentials are configured. Copy `.env.example` to `.env` and set `GOVERNMENT_EMAIL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASSWORD`. The app loads `.env` automatically. No government email address or API credentials are prefilled. Do not transmit personal information without authority and consent.
+
+## 6. Data and privacy
+- Local SQLite database: `instance/roadwatch.sqlite3`
+- Uploaded media and annotated outputs: `uploads/`
+- Model weights: `weights/`
+- Reports are generated on demand and streamed to the browser.
+- Keep this demo on `127.0.0.1`; do not expose it publicly without authentication, access control, HTTPS, CSRF protection, upload malware scanning, rate limiting, retention controls and security review.
+
+## 7. Reset demo records
+Stop the application, then delete `instance/roadwatch.sqlite3` and the contents of `uploads/`. Do not delete model weights unless you want them downloaded again.
+
+## 8. Troubleshooting
+- **`python` not recognised:** reinstall Python and select Add Python to PATH, or use the `py` launcher.
+- **Model download fails:** check internet access and retry. The fallback mode remains available, but is not equivalent to YOLO detection.
+- **Video upload fails:** use MP4/H.264 or a supported video format; very large files may take longer.
+- **GPS does not work:** allow location permission in your browser and use localhost; otherwise enter coordinates manually.
+- **Map is blank:** the map tiles require internet access.
+- **Slow first start:** PyTorch and the detector weights are large; CPU inference can take time.
+
+
+## 7. Online competition demo (Hugging Face Spaces)
+
+This repository is configured as a Docker Space. Create a new **Docker** Space, upload/push the complete project files to its repository, and wait for the build. The public Space URL can then be shared with evaluators. The container listens on port 7860 and uses Gunicorn.
+
+**Demo-storage limitation:** the default Space disk is not persistent. Uploaded inspections, SQLite records and generated files may be lost when the Space restarts or rebuilds. Do not use this public demo for real citizen reports or sensitive personal data. The public URL allows visitors to submit demo records. Use a persistent database/object store and add authentication, CSRF protection, abuse controls and a privacy notice before any real-world deployment.
+
+The first AI analysis downloads the detector weights and may take longer. If the detector cannot load, RoadWatch visibly labels the OpenCV fallback rather than presenting it as trained AI detection.
+
+
+### Post-repair follow-up forecast
+
+When an authority marks an inspection as completed and records the repair method, RoadWatch displays a provisional follow-up / re-repair review window. The prototype uses transparent rules based on the recorded repair method, traffic exposure, water exposure and measured defect depth. It is **not a trained machine-learning model**, is not validated against historical repair outcomes, and does not predict a guaranteed failure date. Treat it as a prompt to schedule a site re-inspection. A future validated model would require linked repair records and subsequent condition assessments over time.

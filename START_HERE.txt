@@ -1,0 +1,14 @@
+ROADWATCH — QUICK START (WINDOWS)
+
+1) Extract the entire ZIP to a normal folder. Do not run it from inside the ZIP preview.
+2) Install Python 3.10, 3.11, or 3.12 if it is not already installed. Python 3.12 is recommended.
+   During installation, enable "Add Python to PATH".
+3) Double-click START_ROADWATCH.bat.
+4) On first launch, it creates a local .venv and installs the dependencies. This can take several minutes and requires internet.
+5) RoadWatch opens in your browser at http://127.0.0.1:7860.
+6) Keep the black terminal window open while using RoadWatch. Close it (or press CTRL+C) to stop the server.
+7) On later launches, just double-click START_ROADWATCH.bat again.
+
+The first AI analysis downloads the model weights from Hugging Face. Keep internet on.
+If the trained model cannot be downloaded, the app may use its clearly labelled OpenCV fallback.
+See README.md for features, privacy notes, limitations and troubleshooting.

@@ -1,0 +1,8 @@
+Flask>=3.0,<4
+numpy>=1.26,<2.4
+opencv-python-headless>=4.9
+reportlab>=4.0
+ultralytics>=8.3.0
+huggingface_hub>=0.24
+python-dotenv>=1.0
+gunicorn>=22.0,<24

@@ -1,12 +1,3 @@
----
-title: RoadWatch
-emoji: 🚧
-colorFrom: green
-colorTo: blue
-sdk: docker
-pinned: false
-app_port: 7860
----
 
 # ROADWATCH
 ### Road Defect Intelligence & Maintenance Reporting System

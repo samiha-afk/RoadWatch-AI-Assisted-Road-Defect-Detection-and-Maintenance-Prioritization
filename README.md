@@ -1,3 +1,5 @@
+<img width="1880" height="911" alt="image" src="https://github.com/user-attachments/assets/64a7b2d3-1e22-4175-9ec3-e1b2e5d83bed" />
+
 
 # ROADWATCH
 ### Road Defect Intelligence & Maintenance Reporting System
@@ -11,8 +13,6 @@ A full-stack research prototype for road-condition evidence intake, pothole dete
 4. On the first launch, the script creates `.venv` and installs the dependencies automatically. This is a large installation and requires an internet connection; allow several minutes.
 5. RoadWatch opens at http://127.0.0.1:7860. Keep the terminal window open while using the application.
 6. On future launches, double-click `START_ROADWATCH.bat` again. You do not need to repeat the setup unless you delete `.venv` or change dependencies.
-
-You can also run `install_windows.bat` manually for setup, then use `START_ROADWATCH.bat`. The older `run_windows.bat` is retained as a compatibility shortcut.
 
 The first AI analysis downloads the YOLO model weights from Hugging Face. Keep an internet connection for that first analysis. Later analyses use the locally cached model. CPU inference works; a compatible NVIDIA GPU can accelerate processing.
 
@@ -74,15 +74,12 @@ Stop the application, then delete `instance/roadwatch.sqlite3` and the contents 
 - **Slow first start:** PyTorch and the detector weights are large; CPU inference can take time.
 
 
-## 7. Online competition demo (Hugging Face Spaces)
+## 7. Online demo
 
-This repository is configured as a Docker Space. Create a new **Docker** Space, upload/push the complete project files to its repository, and wait for the build. The public Space URL can then be shared with evaluators. The container listens on port 7860 and uses Gunicorn.
-
-**Demo-storage limitation:** the default Space disk is not persistent. Uploaded inspections, SQLite records and generated files may be lost when the Space restarts or rebuilds. Do not use this public demo for real citizen reports or sensitive personal data. The public URL allows visitors to submit demo records. Use a persistent database/object store and add authentication, CSRF protection, abuse controls and a privacy notice before any real-world deployment.
-
-The first AI analysis downloads the detector weights and may take longer. If the detector cannot load, RoadWatch visibly labels the OpenCV fallback rather than presenting it as trained AI detection.
-
+https://drive.google.com/file/d/12N8bXzEBtD_jebxIqscie_e2ZLsDKgh_/view?usp=sharing
 
 ### Post-repair follow-up forecast
 
 When an authority marks an inspection as completed and records the repair method, RoadWatch displays a provisional follow-up / re-repair review window. The prototype uses transparent rules based on the recorded repair method, traffic exposure, water exposure and measured defect depth. It is **not a trained machine-learning model**, is not validated against historical repair outcomes, and does not predict a guaranteed failure date. Treat it as a prompt to schedule a site re-inspection. A future validated model would require linked repair records and subsequent condition assessments over time.
+
+
